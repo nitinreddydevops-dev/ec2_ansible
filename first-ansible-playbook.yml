@@ -1,0 +1,19 @@
+---
+- name: playbook to update apt cache, install nginx and start nginx on all servers
+  hosts: all
+  become: true
+
+  tasks:
+    - name: update apt cache
+      apt:
+        update_cache: true
+
+    - name: install Nginx
+      apt:
+        name: nginx
+        state: present
+
+    - name: start Nginx
+      service:
+        name: nginx
+        state: started
